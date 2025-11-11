@@ -1,0 +1,18 @@
+---
+- hosts: webservers
+  become: true
+  tasks: 
+    - name: Create Dockerfile
+      copy:
+        dest: "/home/devasc/Documents/caseStudy/ansible-project/Dockerfile"
+        content: |
+          FROM httpd:alpine
+          COPY ./hello_world_website/index.html /usr/local/apache2/htdocs/
+          EXPOSE 80
+          CMD ["httpd-foreground"]
+
+    - name: Build Docker image
+      command: docker build -t website /home/devasc/Documents/caseStudy/ansible-project/
+
+    - name: Run Docker container
+      command: docker run -d -p 8089:80 --name hello website
